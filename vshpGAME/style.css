@@ -1,0 +1,124 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'VT323', monospace;
+    height: 100vh; display: flex; justify-content: center; align-items: center;
+    text-align: center; background-color: #000; overflow: hidden; line-height: 1.5;
+    padding: 15px; position: relative; color: #e0e0e0;
+}
+.horror-bg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: 
+        linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.88)),
+        url('https://static.tildacdn.com/tild6632-3333-4132-b335-316334326233/VSHP_COAT_OF_ARMS_BL.png') center/cover no-repeat;
+    z-index: -3;
+    transition: background 0.7s ease;
+}
+body.bg-win .horror-bg {
+    background: 
+        linear-gradient(rgba(0, 35, 0, 0.72), rgba(0, 45, 0, 0.87)),
+        url('https://avatars.mds.yandex.net/i?id=ab679ebe0b70a4460b522b14693e851f49a1b5f5-10349583-images-thumbs&n=13') center/cover no-repeat;
+}
+body.bg-lose .horror-bg {
+    background: 
+        linear-gradient(rgba(45, 0, 0, 0.82), rgba(65, 0, 0, 0.94)),
+        url('https://avatars.dzeninfra.ru/get-zen_doc/4359735/pub_64f5d9949d222159bbe6a581_64f5dc569ec22e48beb31996/scale_1200') center/cover no-repeat;
+}
+.screen {
+    max-width: 950px; width: 95%; padding: 40px 50px; border-radius: 25px;
+    background: rgba(8, 3, 12, 0.94);
+    box-shadow: 0 0 40px rgba(100, 0, 0, 0.7), inset 0 0 25px rgba(30, 0, 0, 0.8);
+    animation: fadeIn 0.8s ease; position: relative; min-height: 480px; z-index: 10;
+    border: 2px solid rgba(100, 20, 20, 0.7); display: flex; flex-direction: column; align-items: center;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.hidden { display: none; }
+h1 {
+    font-family: 'Creepster', cursive; font-size: 4.8rem; margin: 15px 0 25px;
+    text-shadow: 0 0 15px rgba(180, 0, 0, 0.9), 0 0 30px rgba(120, 0, 0, 0.8);
+    letter-spacing: 3px; color: #d40000; align-self: center;
+}
+.story-text, .game-text, .final-text {
+    text-align: left; padding: 20px 30px; margin: 15px 0; line-height: 1.6;
+    width: 100%; max-width: 850px; background: rgba(15, 5, 25, 0.65);
+    border-radius: 15px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+.story-text { font-size: 2.15rem; min-height: 160px; color: #f0e6d2; text-shadow: 0 0 8px rgba(100, 50, 0, 0.7); }
+.game-text { font-size: 2.45rem; min-height: 180px; color: #e8d9c5; text-shadow: 0 0 10px rgba(80, 30, 10, 0.8); margin-top: 25px; }
+.final-text { font-size: 3.1rem; min-height: 240px; color: #d4f0d4; text-shadow: 0 0 12px rgba(30, 80, 30, 0.8); margin: 20px auto; padding: 25px 35px; }
+button {
+    background: linear-gradient(45deg, #4a0505, #7a0a0a, #5a0505); color: #ffd7aa;
+    border: 2px solid #8a1515; padding: 9px 32px; margin: 4px 0;
+    font-family: 'VT323', monospace; font-size: 1.45rem; border-radius: 38px;
+    cursor: pointer; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6); min-width: 210px;
+    font-weight: bold; letter-spacing: 0.5px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+    width: 100%; max-width: 450px; transition: all 0.3s ease;
+}
+button:hover {
+    background: linear-gradient(45deg, #7a0a0a, #aa1515, #8a0a0a);
+    transform: scale(1.03); box-shadow: 0 0 15px rgba(150, 30, 30, 0.8);
+}
+#startBtn, #toGame {
+    background: linear-gradient(45deg, #5a0808, #8a1212, #6a0a0a);
+    border-color: #9a2020; margin-top: 10px;
+}
+#soundBtn {
+    background: linear-gradient(45deg, #0a4a0a, #0a7a0a, #055a05);
+    border-color: #158a15;
+    margin-top: 5px;
+    max-width: 250px;
+}
+.lives-counter {
+    font-size: 2.3rem; font-weight: bold; text-shadow: 0 0 10px rgba(200, 30, 30, 0.8);
+    letter-spacing: 1.5px; color: #e0c0c0; font-family: 'VT323', monospace;
+    margin-top: auto; padding-top: 10px; border-top: 1px dashed rgba(100, 30, 30, 0.6);
+    width: 100%; max-width: 600px; align-self: center;
+}
+#playerName {
+    background: #111; color: #e0e0e0; border: 2px solid #8a1515; border-radius: 10px;
+    padding: 10px 15px; font-size: 1.4rem; width: 250px; text-align: center;
+    margin: 15px 0; font-family: 'VT323', monospace; letter-spacing: 1px;
+    text-shadow: 0 0 5px rgba(255, 0, 0, 0.7);
+}
+#playerName::placeholder { color: #aaa; text-shadow: none; }
+.lose h2, .win h2 {
+    font-family: 'Creepster', cursive; font-size: 3.6rem; margin: 15px 0 20px;
+    text-shadow: 0 0 15px rgba(180, 0, 0, 0.9), 0 0 25px rgba(120, 0, 0, 0.85);
+    color: #d40000; align-self: center;
+}
+.win h2 { color: #4dff4d; text-shadow: 0 0 15px rgba(70, 255, 70, 0.8), 0 0 25px rgba(40, 200, 40, 0.75); }
+.lose p {
+    font-size: 2.15rem; margin: 10px 0 30px; opacity: 0.95; line-height: 1.5;
+    color: #f8e8e8; text-shadow: 0 0 8px rgba(100, 20, 20, 0.7); text-align: center;
+    padding: 0 20px; max-width: 700px;
+}
+.hint {
+    font-size: 1.7rem; margin-top: 20px; color: #ffd700;
+    text-shadow: 0 0 8px rgba(200, 150, 0, 0.7); display: block;
+}
+@media(max-width: 768px) {
+    .screen { padding: 35px 40px; min-height: 460px; }
+    h1 { font-size: 3.8rem; margin: 10px 0 20px; }
+    .story-text { font-size: 1.95rem; min-height: 140px; padding: 15px 25px; }
+    .game-text { font-size: 2.25rem; min-height: 160px; padding: 15px 25px; margin-top: 20px; }
+    .final-text { font-size: 2.8rem; min-height: 220px; padding: 20px 30px; }
+    button { padding: 8px 28px; font-size: 1.35rem; min-width: 190px; max-width: 400px; margin: 3px 0; }
+    #playerName { padding: 8px 12px; font-size: 1.25rem; width: 200px; }
+    .lives-counter { font-size: 2.1rem; padding-top: 8px; }
+    .hint { font-size: 1.55rem; margin-top: 18px; }
+    h2 { font-size: 3.2rem; } p { font-size: 1.95rem; }
+}
+@media(max-width: 480px) {
+    body { padding: 10px; }
+    .screen { padding: 28px 25px; min-height: 430px; }
+    h1 { font-size: 3.0rem; margin: 8px 0 18px; letter-spacing: 2px; }
+    .story-text, .game-text { font-size: 1.75rem; min-height: 130px; padding: 12px 20px; }
+    .final-text { font-size: 2.45rem; min-height: 200px; padding: 18px 25px; }
+    button { padding: 7px 24px; font-size: 1.25rem; min-width: 170px; max-width: 350px; margin: 2px 0; border-radius: 35px; }
+    #playerName { padding: 7px 10px; font-size: 1.15rem; width: 180px; }
+    .lives-counter { font-size: 1.95rem; padding-top: 6px; }
+    .hint { font-size: 1.4rem; margin-top: 15px; }
+    h2 { font-size: 2.8rem; } p { font-size: 1.8rem; }
+}

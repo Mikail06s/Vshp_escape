@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Побег из ВШП</title>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-start">
+    <div class="horror-bg"></div>
+    
+    <!-- Стартовый экран -->
+    <div id="start-screen" class="screen">
+        <h1>Побег из ВШП</h1>
+        <input id="playerName" placeholder="Введите имя">
+        <button id="startBtn">Начать</button>
+        <button id="soundBtn">🔇 Включить звук</button>
+    </div>
+    
+    <!-- Пролог -->
+    <div id="prologue-screen" class="screen hidden">
+        <p id="prologue-text" class="story-text"></p>
+        <button id="toGame">Зайти в кабинет</button>
+    </div>
+    
+    <!-- Игровой экран -->
+    <div id="game-screen" class="screen hidden">
+        <div id="lives" class="lives-counter"></div>
+        <div id="text" class="game-text"></div>
+        <div id="choices"></div>
+    </div>
+    
+    <!-- Экран проигрыша -->
+    <div id="lose-screen" class="screen hidden lose">
+        <h2>Mr.Xide закрыл вас на своей паре</h2>
+        <p>И эта пара будет идти вейчно 😈</p>
+        <button onclick="restart()">Начать заново</button>
+    </div>
+    
+    <!-- Экран победы -->
+    <div id="win-screen" class="screen hidden win">
+        <div id="win-message" class="final-text"></div>
+        <button onclick="restart()">Начать заново</button>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
